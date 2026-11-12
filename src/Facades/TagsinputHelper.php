@@ -1,6 +1,6 @@
 <?php
 
-namespace Seblhaire\Tagsinput;
+namespace Seblhaire\Tagsinput\Facades;
 
 use Illuminate\Support\Facades\Facade;
 

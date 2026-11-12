@@ -1,3 +1,4 @@
+import $ from 'jquery';
 var Tagsinput = {
     maindiv: null,
     mainid: null,
@@ -10,18 +11,18 @@ var Tagsinput = {
     tagevents: {
         dragstart: function (e) {
             self = e.data.self;
-            self.dragelement = jQuery(this);
-            self.dragindex = jQuery(this).index();
-            self.dragtag = jQuery(this).children(); //copie du tag
+            self.dragelement = $(this);
+            self.dragindex = $(this).index();
+            self.dragtag = $(this).children(); //copie du tag
         },
         // on passe sur un el draggable
         dragenter: function (e) {
             e.preventDefault();
-            jQuery(this).css('background-color', '#c9c8be !important');
+            $(this).css('background-color', '#c9c8be !important');
         },
         // on quitte un el draggable
         dragleave: function () {
-            jQuery(this).css('background-color', '');
+            $(this).css('background-color', '');
         },
         // declenche tant qu on a pas lache l el
         dragover: function (e) {
@@ -30,22 +31,22 @@ var Tagsinput = {
         // lache elt
         drop: function (e) {
             self = e.data.self;
-            if (self.dragelement.parents('div').attr('id') != self.divthirdid || jQuery(this).index() == self.dragindex) {
+            if (self.dragelement.parents('div').attr('id') != self.divthirdid || $(this).index() == self.dragindex) {
                 return;
             }
-            jQuery(this).css('background-color', '');
-            if (jQuery(this).index() < self.dragindex) {
-                var li = jQuery('<li/>')
+            $(this).css('background-color', '');
+            if ($(this).index() < self.dragindex) {
+                var li = $('<li/>')
                         .attr('draggable', true)
                         .on(self.tagevents, {self: self})
                         .append(self.dragtag)
-                        .insertBefore(jQuery(this));
+                        .insertBefore($(this));
             } else {
-                var li = jQuery('<li/>')
+                var li = $('<li/>')
                         .attr('draggable', true)
                         .on(self.tagevents, {self: self})
                         .append(self.dragtag)
-                        .insertAfter(jQuery(this));
+                        .insertAfter($(this));
             }
             self.dragelement.remove();
             self.fillinput();
@@ -58,14 +59,14 @@ var Tagsinput = {
         }
     },
     init: function (maindiv, options) {
-        this.maindiv = jQuery(maindiv);
+        this.maindiv = $(maindiv);
         this.mainid = this.maindiv.attr('id');
         this.taglistid = this.mainid + '_taglist';
-        this.taglist = jQuery('#' + this.taglistid);
+        this.taglist = $('#' + this.taglistid);
         if (this.taglist.prop('tagName') != 'UL')
             throw 'not a UL';
         this.acid = this.mainid + '_ac';
-        this.autocompleter = jQuery('#' + this.acid);
+        this.autocompleter = $('#' + this.acid);
         this.options = options;
     },
     hasValue: function (data) {
@@ -73,7 +74,7 @@ var Tagsinput = {
             var field = this.options.field;
             var valtocheck = data[field];
             return this.taglist.children().filter(function (idx, elt) {
-                return jQuery(elt).children('span').data('tagdata')[field] == valtocheck
+                return $(elt).children('span').data('tagdata')[field] == valtocheck
             }).length > 0;
         } else {
             return false;
@@ -85,7 +86,7 @@ var Tagsinput = {
                 for (var i = 0; i < varia.length; i++) {
                     var el = varia[i];
                     if (typeof el != 'object') {
-                        jQuery.error('Not object');
+                        $.error('Not object');
                     }
                     if (!this.hasValue(el)) {
                         this.buildtag(el);
@@ -97,20 +98,20 @@ var Tagsinput = {
                 }
             }
         } else {
-            jQuery.error('Add: Bad init values');
+            $.error('Add: Bad init values');
         }
     },
     buildtag: function (data) {
-        var li = jQuery('<li></li>')
+        var li = $('<li></li>')
                 .attr('draggable', true)
                 .on(this.tagevents, {self: this});
-        var removelink = jQuery('<a></a>')
+        var removelink = $('<a></a>')
                 .attr('href', '#')
                 .append(
-                        jQuery('<i></i>').addClass(this.options.tagremovebtnclass)
+                        $('<i></i>').addClass(this.options.tagremovebtnclass)
                         )
-        tagclass = data[this.options.tagclasselement] !== undefined ? data[this.options.tagclasselement] : this.options.tagclass;
-        var tag = jQuery('<span></span>')
+        var tagclass = data[this.options.tagclasselement] !== undefined ? data[this.options.tagclasselement] : this.options.tagclass;
+        var tag = $('<span></span>')
                 .addClass('badge ' + tagclass)
                 .data('tagdata', data)
                 .html(data[this.options.taglabelelement])
@@ -140,7 +141,7 @@ var Tagsinput = {
         var res = new Array();
         var field = this.options.field;
         this.taglist.find('span').each(function (i, el) {
-            res.push(jQuery(el).data('tagdata')[field]);
+            res.push($(el).data('tagdata')[field]);
         });
         return res;
     },
@@ -151,13 +152,13 @@ var Tagsinput = {
             if (res.length > 0) {
                 res += ',';
             }
-            res += jQuery(el).data('tagdata')[field];
+            res += $(el).data('tagdata')[field];
         });
         return res;
     },
     fillinput: function () {
         if (this.options.hiddeninput) {
-            jQuery('#' + this.mainid + '-result').val(this.getCommaSepValues());
+            $('#' + this.mainid + '-result').val(this.getCommaSepValues());
         }
     },
     serialize: function (sChamp) {
@@ -167,7 +168,7 @@ var Tagsinput = {
             if (i > 0) {
                 str += '&';
             }
-            str += sChamp + '[]=' + jQuery(el).data('tagdata')[field];
+            str += sChamp + '[]=' + $(el).data('tagdata')[field];
         });
         return str;
     }
@@ -181,11 +182,11 @@ if (typeof Object.create !== 'function') {
     };
 }
 // table builder function
-(function (jQuery) {
+(function ($) {
     /* Create plugin */
-    jQuery.fn.tagsinput = function (options) {
+    $.fn.tagsinput = function (options) {
         return this.each(function () {
-            var element = jQuery(this);
+            var element = $(this);
             if (element.prop('tagName') != 'DIV')
                 throw 'not a DIV';
             // Return early if this element already has a plugin instance
@@ -197,4 +198,4 @@ if (typeof Object.create !== 'function') {
             element.data('tagsinput', tagsinput);
         });
     };
-})(jQuery);
+})($);

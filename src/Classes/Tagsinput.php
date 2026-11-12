@@ -1,8 +1,8 @@
 <?php
 
-namespace Seblhaire\Tagsinput;
+namespace Seblhaire\Tagsinput\Classes;
 
-use Seblhaire\Autocompleter\Autocompleter;
+use Seblhaire\Autocompleter\Classes\Autocompleter;
 
 class Tagsinput {
 
@@ -30,18 +30,14 @@ class Tagsinput {
         $this->ac = new Autocompleter($this->ac_id, $label, $url, $this->options_ac);
     }
 
-    public function output() {
+    public function printDiv() {
         $str = '<div id="' . $this->divid . '" class="' . $this->options_tags['maindivclass'] . '">' . PHP_EOL;
         $str .= $this->printLabel();
         $str .= $this->printAutocompleter();
         $str .= $this->printTagList();
         $str .= $this->printHiddenInput();
         $str .= $this->printHelpText();
-        $str .= '</div>' . PHP_EOL . '<script type="text/javascript">' . PHP_EOL;
-        $str .= $this->printAcCallback();
-        $str .= ' jQuery(document).ready(function() {' . PHP_EOL;
-        $str .= $this->printTagInputInit();
-        $str .= ' });' . PHP_EOL . '</script>' . PHP_EOL;
+        $str .= '</div>' . PHP_EOL;
         return $str;
     }
 
@@ -93,54 +89,54 @@ class Tagsinput {
         $str = '';
         if ($this->addAcCallback) {
             $str .= '  var ' . $this->options_ac['callback'] . ' = function(data){' . PHP_EOL;
-            $str .= '    jQuery(\'#' . $this->divid . '\').data(\'tagsinput\').addtolist(data);' . PHP_EOL;
+            $str .= '    $(\'#' . $this->divid . '\').data(\'tagsinput\').addtolist(data);' . PHP_EOL;
             $str .= '  }' . PHP_EOL;
         }
         return $str;
     }
 
     public function printTagInputInit() {
-        $str = $this->ac->printJsInit();
-        $str .= '   jQuery(\'#' . $this->divid . '\').tagsinput({' . PHP_EOL;
-        $str .= '     checkunicity : ' . ($this->options_tags['checkunicity'] ? 'true,' : 'false,') . PHP_EOL;
-        $str .= '     field : \'' . $this->options_tags['field'] . '\',' . PHP_EOL;
-        $str .= '     tagclass : \'' . $this->options_tags['tagclass'] . '\',' . PHP_EOL;
-        $str .= '     taglabelelement : \'' . $this->options_tags['taglabelelement'] . '\',' . PHP_EOL;
-        $str .= '     tagclasselement : \'' . $this->options_tags['tagclasselement'] . '\',' . PHP_EOL;
-        $str .= '     tagremovebtnclass : \'' . $this->options_tags['tagremovebtnclass'] . '\',' . PHP_EOL;
+        $str = $this->ac->printJsInit() . PHP_EOL;;
+        $str .= '$(\'#' . $this->divid . '\').tagsinput({';
+        $str .= 'checkunicity : ' . ($this->options_tags['checkunicity'] ? 'true, ' : 'false, ');
+        $str .= 'field : \'' . $this->options_tags['field'] . '\', ';
+        $str .= 'tagclass : \'' . $this->options_tags['tagclass'] . '\', ';
+        $str .= 'taglabelelement : \'' . $this->options_tags['taglabelelement'] . '\', ';
+        $str .= 'tagclasselement : \'' . $this->options_tags['tagclasselement'] . '\', ' ;
+        $str .= 'tagremovebtnclass : \'' . $this->options_tags['tagremovebtnclass'] . '\', ';
         if (!is_null($this->options_tags['tagaddcallback'])) {
-            $str .= '     tagaddcallback: ' . $this->options_tags['tagaddcallback'] . ',' . PHP_EOL;
+            $str .= 'tagaddcallback: ' . $this->options_tags['tagaddcallback'] . ', ';
         }
         if (!is_null($this->options_tags['tagremovecallback'])) {
-            $str .= '     tagremovecallback: ' . $this->options_tags['tagremovecallback'] . "," . PHP_EOL;
+            $str .= 'tagremovecallback: ' . $this->options_tags['tagremovecallback'] . ", ";
         }
-        $str .= '     hiddeninput: ' . ($this->options_tags['hiddeninput'] ? 'true,' : 'false,') . PHP_EOL;
-        $str .= '   });' . PHP_EOL;
+        $str .= 'hiddeninput: ' . ($this->options_tags['hiddeninput'] ? 'true' : 'false');
+        $str .= '});' . PHP_EOL;
         return $str;
     }
 
     public function printReset() {
-        return 'jQuery(\'#' . $this->divid . '\').data(\'tagsinput\').reset()';
+        return '$(\'#' . $this->divid . '\').data(\'tagsinput\').reset()';
     }
 
     public function printCount() {
-        return 'jQuery(\'#' . $this->divid . '\').data(\'tagsinput\').count()';
+        return '$(\'#' . $this->divid . '\').data(\'tagsinput\').count()';
     }
 
     public function printGetArrayValues() {
-        return 'jQuery(\'#' . $this->divid . '\').data(\'tagsinput\').getArrayValues()';
+        return '$(\'#' . $this->divid . '\').data(\'tagsinput\').getArrayValues()';
     }
 
     public function printGetCommaSepValues() {
-        return 'jQuery(\'#' . $this->divid . '\').data(\'tagsinput\').getCommaSepValues()';
+        return '$(\'#' . $this->divid . '\').data(\'tagsinput\').getCommaSepValues()';
     }
 
     public function printSerialize($champ) {
-        return 'jQuery(\'#' . $this->divid . '\').data(\'tagsinput\').serialize(\'' . $champ . '\')';
+        return '$(\'#' . $this->divid . '\').data(\'tagsinput\').serialize(\'' . $champ . '\')';
     }
 
     public function printAddToList($varia) {
-        return 'jQuery(\'#' . $this->divid . '\').data(\'tagsinput\').addtolist(' . $varia . ')';
+        return '$(\'#' . $this->divid . '\').data(\'tagsinput\').addtolist(' . $varia . ')';
     }
 
     public function printHelpText() {
@@ -148,11 +144,7 @@ class Tagsinput {
             return '<p class="' . $this->options_tags['helptextclass'] . '">' . $this->translateOrPrint($this->options_tags['helptext']) . '</p>' . PHP_EOL;
         }
     }
-
-    public function __toString() {
-        return $this->output();
-    }
-
+    
     /**
      * returns a string or passes translation key to translation function
      *
