@@ -13,7 +13,7 @@
     "require": {
        "php": ">=8.4",
         "illuminate/http": "^13.0",
-        "seblhaire/autocompleter": "@dev"
+        "seblhaire/autocompleter": "dev-dev"
     },
     "autoload": {
         "psr-4": {
