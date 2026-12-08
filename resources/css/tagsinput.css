@@ -8,7 +8,7 @@
   margin-left:4px;
   cursor: move;
 }
-.taglist li::first{
+.taglist li:first-child{
   margin-left:0px;
 }
 .taglist .badge{
