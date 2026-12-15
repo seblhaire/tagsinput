@@ -4,7 +4,7 @@ namespace Seblhaire\Tagsinput\Classes;
 
 use Seblhaire\Autocompleter\Classes\Autocompleter;
 
-class Tagsinput {
+final class Tagsinput {
 
     protected $divid;
     protected $ac_id;

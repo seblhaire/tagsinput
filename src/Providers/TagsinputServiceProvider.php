@@ -6,7 +6,7 @@ use Illuminate\Support\ServiceProvider;
 use Seblhaire\Tagsinput\Services\TagsinputService;
 use Seblhaire\Tagsinput\Contracts\TagsinputServiceContract;
 
-class TagsinputServiceProvider extends ServiceProvider {
+final class TagsinputServiceProvider extends ServiceProvider {
 
     protected $defer = true;
 
