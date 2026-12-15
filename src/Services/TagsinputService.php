@@ -5,7 +5,7 @@ namespace Seblhaire\Tagsinput\Services;
 use Seblhaire\Tagsinput\Contracts\TagsinputServiceContract;
 use Seblhaire\Tagsinput\Classes\Tagsinput;
 
-finalclass TagsinputService implements TagsinputServiceContract {
+final class TagsinputService implements TagsinputServiceContract {
 
     public static $instances = [];
 
