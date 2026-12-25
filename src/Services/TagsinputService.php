@@ -9,12 +9,18 @@ final class TagsinputService implements TagsinputServiceContract {
 
     public static $instances = [];
 
-    public function init($divid, $label, $url, $optionsAc = [], $optionsTags = []) {
+    public function init(
+            string $divid, 
+            string $label, 
+            string $url, 
+            array $optionsAc = [], 
+            array $optionsTags = []
+    ): Tagsinput {
         self::$instances[$divid] = new Tagsinput($divid, $label, $url, $optionsAc, $optionsTags);
         return self::$instances[$divid];
     }
 
-    public function getTagElement($tagElement = '') {
+    public function getTagElement(string $tagElement = ''): Tagsinput {
         if ($tagElement == '') {
             return reset(self::$instances);
         }

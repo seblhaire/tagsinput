@@ -6,16 +6,22 @@ use Seblhaire\Autocompleter\Classes\Autocompleter;
 
 final class Tagsinput {
 
-    protected $divid;
-    protected $ac_id;
-    protected $options_ac;
-    protected $options_tags;
-    protected $ac;
-    protected $ulid;
-    protected $addbtnid;
-    protected $addAcCallback = false;
+    protected string $divid;
+    protected string $ac_id;
+    protected array $options_ac;
+    protected array $options_tags;
+    protected Autocompleter $ac;
+    protected string $ulid;
+    protected string $addbtnid;
+    protected bool $addAcCallback = false;
 
-    public function __construct($divid, $label, $url, $optionsAc = [], $optionsTags = []) {
+    public function __construct(
+            string $divid, 
+            string $label, 
+            string $url, 
+            array $optionsAc = [], 
+            array $optionsTags = []
+    ) {
         $this->divid = $divid;
         $this->ac_id = $this->divid . '_ac';
         $this->ulid = $this->divid . '_taglist';
@@ -30,7 +36,7 @@ final class Tagsinput {
         $this->ac = new Autocompleter($this->ac_id, $label, $url, $this->options_ac);
     }
 
-    public function printDiv() {
+    public function printDiv(): string {
         $str = '<div id="' . $this->divid . '" class="' . $this->options_tags['maindivclass'] . '">' . PHP_EOL;
         $str .= $this->printLabel();
         $str .= $this->printAutocompleter();
@@ -41,20 +47,20 @@ final class Tagsinput {
         return $str;
     }
 
-    public function printHiddenInput() {
+    public function printHiddenInput(): string {
         if ($this->options_tags['hiddeninput']) {
             return '<input type="hidden" id="' . $this->divid . '-result" name="' . $this->divid . '-result" value="" />' . PHP_EOL;
         }
     }
 
-    public function printLabel() {
+    public function printLabel(): string {
         $str = '  <div class="' . $this->options_tags['divlabelclass'] . '">' . PHP_EOL;
         $str .= $this->ac->printLabel();
         $str .= '</div>' . PHP_EOL;
         return $str;
     }
 
-    public function printAutocompleter() {
+    public function printAutocompleter(): string {
         $str = '  <div class="' . $this->options_tags['divacclass'] . '">' . PHP_EOL;
         if ($this->options_tags['showaddbutton']) {
             $str .= '<div class="' . $this->options_tags['inputcontainerclass'] . '">' . PHP_EOL . $this->ac->printInput();
@@ -77,7 +83,7 @@ final class Tagsinput {
         return $str;
     }
 
-    public function printTagList() {
+    public function printTagList(): string {
         $str = '  <div class="' . $this->options_tags['divtaglist'] . '">' . PHP_EOL;
         $str .= '    <ul id="' . $this->ulid . '" class="' . $this->options_tags['taglistclass'] . '">' . PHP_EOL;
         $str .= '    </ul>' . PHP_EOL;
@@ -85,7 +91,7 @@ final class Tagsinput {
         return $str;
     }
 
-    public function printAcCallback() {
+    public function printAcCallback(): string {
         $str = '';
         if ($this->addAcCallback) {
             $str .= '  var ' . $this->options_ac['callback'] . ' = function(data){' . PHP_EOL;
@@ -95,7 +101,7 @@ final class Tagsinput {
         return $str;
     }
 
-    public function printTagInputInit() {
+    public function printTagInputInit(): string {
         $str = $this->ac->printJsInit() . PHP_EOL;;
         $str .= '$(\'#' . $this->divid . '\').tagsinput({';
         $str .= 'checkunicity : ' . ($this->options_tags['checkunicity'] ? 'true, ' : 'false, ');
@@ -115,31 +121,37 @@ final class Tagsinput {
         return $str;
     }
 
-    public function printReset() {
+    public function printReset(): string {
         return '$(\'#' . $this->divid . '\').data(\'tagsinput\').reset()';
     }
 
-    public function printCount() {
+    public function printCount(): string {
         return '$(\'#' . $this->divid . '\').data(\'tagsinput\').count()';
     }
 
-    public function printGetArrayValues() {
+    public function printGetArrayValues(): string {
         return '$(\'#' . $this->divid . '\').data(\'tagsinput\').getArrayValues()';
     }
 
-    public function printGetCommaSepValues() {
+    public function printGetCommaSepValues(): string {
         return '$(\'#' . $this->divid . '\').data(\'tagsinput\').getCommaSepValues()';
     }
 
-    public function printSerialize($champ) {
+    public function printSerialize(
+            string $champ
+    ): string // return tag values
+    {
         return '$(\'#' . $this->divid . '\').data(\'tagsinput\').serialize(\'' . $champ . '\')';
     }
 
-    public function printAddToList($varia) {
+    public function printAddToList(
+            string $varia // js array of object to init object
+    ): string // js instruction
+    {
         return '$(\'#' . $this->divid . '\').data(\'tagsinput\').addtolist(' . $varia . ')';
     }
 
-    public function printHelpText() {
+    public function printHelpText(): string {
         if ($this->options_tags['helptext'] != '') {
             return '<p class="' . $this->options_tags['helptextclass'] . '">' . $this->translateOrPrint($this->options_tags['helptext']) . '</p>' . PHP_EOL;
         }
@@ -152,7 +164,7 @@ final class Tagsinput {
      *            normal string or translation key surrounded by #
      * @return string text to display
      */
-    private function translateOrPrint($key) {
+    private function translateOrPrint(string $key): string {
         if (preg_match('/^\#(.+)\#$/', $key, $matches)) {
             return __($matches[1]);
         }
